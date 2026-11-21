@@ -81,7 +81,7 @@ aramitama-no-kuni/
 │       ├── 2026-11-05_ruling_summary.md
 │       └── 2026-11-05_ruling_approval_sheet.md
 ├── data/                                      # ゲームシステム実装・検証用マスターデータ（JSON / CSV）
-│   ├── skill_lines.json                       # 基本スキル17系統（戦闘10＋生産7）＆複合二つ名・隠し職定義
+│   ├── skill_lines.json                       # 基本スキル24系統（戦闘10＋生産14）＆複合二つ名・隠し職定義
 │   ├── combat_5_attributes.json               # 対荒魂5大攻撃属性（打撃・切断・貫通・崩し・霊威）＆3報酬サイクル
 │   ├── izumo_nodes_and_aramitama.json         # 出雲編15拠点・結界射程3段階・荒魂4体の和魂マッピング
 │   ├── izumo_nodes_table.csv                  # 出雲編15拠点・距離・幕別対応表（CSV版）
