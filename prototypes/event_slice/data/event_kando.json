@@ -1,0 +1,302 @@
+{
+  "event_id": "kando_satomusubi",
+  "event_name": "神門水海の里結び",
+  "start": {
+    "day": 1,
+    "hour": 8,
+    "player_place": "monzen"
+  },
+  "deadline": {
+    "day": 14,
+    "hour": 20,
+    "label": "新月の夜（黒い霧が門前に届く）",
+    "after": {
+      "nightly_regen_scale": 0.0,
+      "note": "期限を過ぎると大社が総出で加勢し、荒ぶりが夜に戻らなくなる（必ず決着させるための決まり）"
+    }
+  },
+  "places": [
+    {
+      "id": "taisha",
+      "name": "杵築大社",
+      "pos": [
+        470,
+        110
+      ]
+    },
+    {
+      "id": "inasa",
+      "name": "稲佐の浜",
+      "pos": [
+        170,
+        190
+      ]
+    },
+    {
+      "id": "monzen",
+      "name": "門前町・鍛冶小屋",
+      "pos": [
+        430,
+        260
+      ]
+    },
+    {
+      "id": "kishibe",
+      "name": "神門水海の岸辺",
+      "pos": [
+        330,
+        470
+      ]
+    },
+    {
+      "id": "hokora",
+      "name": "湿地の古祠",
+      "pos": [
+        580,
+        560
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "a": "taisha",
+      "b": "monzen",
+      "hours": 1
+    },
+    {
+      "a": "inasa",
+      "b": "monzen",
+      "hours": 1
+    },
+    {
+      "a": "monzen",
+      "b": "kishibe",
+      "hours": 2
+    },
+    {
+      "a": "kishibe",
+      "b": "hokora",
+      "hours": 1
+    }
+  ],
+  "npcs": [
+    {
+      "id": "yamadachi",
+      "name": "山立",
+      "home": "monzen"
+    },
+    {
+      "id": "kusushi",
+      "name": "薬師の娘",
+      "home": "monzen"
+    },
+    {
+      "id": "kajiya",
+      "name": "老鍛冶",
+      "home": "monzen"
+    },
+    {
+      "id": "banjo",
+      "name": "番匠",
+      "home": "monzen"
+    },
+    {
+      "id": "miko",
+      "name": "巫女",
+      "home": "taisha"
+    },
+    {
+      "id": "shato",
+      "name": "社人",
+      "home": "taisha"
+    },
+    {
+      "id": "monzen_shu",
+      "name": "門前の衆",
+      "home": "monzen"
+    }
+  ],
+  "roles": {
+    "gatherer": [
+      {
+        "npc": "yamadachi",
+        "eff": 1.0
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.4
+      }
+    ],
+    "healer": [
+      {
+        "npc": "kusushi",
+        "eff": 1.0
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.4
+      }
+    ],
+    "smith": [
+      {
+        "npc": "kajiya",
+        "eff": 1.0
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.4
+      }
+    ],
+    "archer": [
+      {
+        "npc": "yamadachi",
+        "eff": 1.0
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.4
+      }
+    ],
+    "carpenter": [
+      {
+        "npc": "banjo",
+        "eff": 1.0
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.4
+      }
+    ],
+    "priest": [
+      {
+        "npc": "miko",
+        "eff": 1.0
+      },
+      {
+        "npc": "shato",
+        "eff": 0.6
+      },
+      {
+        "npc": "monzen_shu",
+        "eff": 0.3
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "gather",
+      "name": "素材集め（真砂砂鉄と古鉄）",
+      "place": "kishibe",
+      "hours": [
+        10,
+        14
+      ],
+      "need": 100,
+      "workers": [
+        {
+          "role": "gatherer",
+          "rate": 4
+        },
+        {
+          "role": "healer",
+          "rate": 4
+        }
+      ],
+      "player_rate": 15,
+      "note": "正午の引き潮のあいだだけ、泥の岸辺が出る"
+    },
+    {
+      "id": "forge",
+      "name": "要釘づくり",
+      "place": "monzen",
+      "hours": [
+        8,
+        17
+      ],
+      "need": 100,
+      "workers": [
+        {
+          "role": "smith",
+          "rate": 4
+        }
+      ],
+      "player_rate": 10,
+      "player_extends_hours": true,
+      "note": "主人公が手伝えば夜通し打てる"
+    },
+    {
+      "id": "subdue",
+      "name": "水大蜘蛛を鎮める",
+      "place": "hokora",
+      "hours": [
+        11,
+        15
+      ],
+      "need": 100,
+      "workers": [
+        {
+          "role": "archer",
+          "rate": 5
+        },
+        {
+          "role": "priest",
+          "rate": 5
+        }
+      ],
+      "player_rate": 20,
+      "nightly_regen": 10,
+      "injury": {
+        "roles": [
+          "archer",
+          "priest"
+        ],
+        "chance_without_player": 0.25,
+        "chance_with_player": 0.05,
+        "days": 3
+      },
+      "note": "夜のあいだに荒ぶりが戻る（再燃）。主人公の左目が急所を見抜くと大きく進む"
+    },
+    {
+      "id": "bind",
+      "name": "結界を結ぶ（祠の修繕・打釘・祝詞）",
+      "place": "hokora",
+      "hours": [
+        12,
+        17
+      ],
+      "need": 100,
+      "workers": [
+        {
+          "role": "carpenter",
+          "rate": 3
+        },
+        {
+          "role": "priest",
+          "rate": 3
+        }
+      ],
+      "player_rate": 15,
+      "note": "祠を直し、要釘を打ち、祝詞で大社と繋ぐ"
+    }
+  ],
+  "quality": {
+    "npc": 0.5,
+    "player": 1.0,
+    "substitute_scale": 0.8
+  },
+  "grades": [
+    {
+      "min": 0.75,
+      "name": "上"
+    },
+    {
+      "min": 0.6,
+      "name": "中"
+    },
+    {
+      "min": 0.0,
+      "name": "下"
+    }
+  ],
+  "late_grade_drop": 1
+}
